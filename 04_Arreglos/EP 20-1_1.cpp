@@ -26,12 +26,18 @@ int main(){
     do{
         cout<<"Ingrese 4 numeros (0 a 15): ";
         cin>>a>>b>>c>>d;
-    }while(a<0||a>15||b<0||b>15||c<0||c>15||d<0||d>15);
+    }while((a|b|c|d)<0 || (a|b|c|d)>15);
+    cout<<"\nFigura 1:\n";
+    cout<<a<<"\t"<<a/8%2<<" "<<a/4%2<<" "<<a/2%2<<" "<<a%2<<"\n";
+    cout<<b<<"\t"<<b/8%2<<" "<<b/4%2<<" "<<b/2%2<<" "<<b%2<<"\n";
+    cout<<c<<"\t"<<c/8%2<<" "<<c/4%2<<" "<<c/2%2<<" "<<c%2<<"\n";
+    cout<<d<<"\t"<<d/8%2<<" "<<d/4%2<<" "<<d/2%2<<" "<<d%2<<"\n";
 
+    cout<<"\nFigura 2 (rotada 90 antihorario):\n";
     for(int r=0; r<4; r++){
-        int nuevo = (a%2)*8 + (b%2)*4 + (c%2)*2 + (d%2);
-        cout<<nuevo<<" ";
-        a/=2; b/=2; c/=2; d/=2;      // descarta el bit ya usado
-    }
+        int x=(a%2)*8+(b%2)*4+(c%2)*2+(d%2);
+        cout<<x<<"\t"<<x/8%2<<" "<<x/4%2<<" "<<x/2%2<<" "<<x%2<<"\n";
+        a/=2; b/=2; c/=2; d/=2;
+    }//xd
     return 0;
 }

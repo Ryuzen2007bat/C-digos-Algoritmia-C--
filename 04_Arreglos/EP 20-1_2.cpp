@@ -11,21 +11,23 @@ d) Resultado: Se retiraron 2 letras y 7 dígitos*/
 #include<string.h>
 using namespace std; 
 int main(){
-	char cadena[50];int orden[50],c=0;
-	cin.getline(cadena,50);
-	for(int i=0; i<50;i++){
-		if(isdigit(cadena[i])){
-			for(int j=i; j<c; j++){
-		cadena[j]=cadena[j+1];i--;orden[c]=cadena[j];
-	}c++;			
-		}
+	char cadena[100], digitos[100];
+	int n =strlen(cadena);
+    int k= 0;              
+    int len_dig= 0;        
+    int letras_retiradas= 0;
+    int digitos_retirados= 0;
+        else if (k > 0 && cadena[i] == cadena[k - 1] && isalpha(cadena[i])) {
+            letras_retiradas++;//la ignoran como a ti xd
+        }
+        else {
+            cadena[k++] = cadena[i];
+        }
 	}
-	cout<<"\n"<<cadena<<endl;
-	cout<<"Se retiraron "<<c<<" numeros:";
-	for(int i=0; i<3; i++){
-		cout<<orden[i];
-	}
-	
-	
+	cadena[k] = '\0';
+    digitos[len_dig] = '\0';
+    cout<<"\na) Cadena resulta: "<<cadena;
+    cout<<"\nb) Numero formado: " <<digitos;
+    cout<<"\nc) Se retiraron "<<letras_retiradas<<" letras y "<<digitos_retirados<<" digitos.\n";
 	return 0;
 }
